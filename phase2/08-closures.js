@@ -55,17 +55,19 @@ sayHiOnce(); // same
 // (don't just swap var for let — write it using an IIFE,
 // to understand the pre-ES6 way this was solved):
 for (var i = 1; i <= 3; i++) {
-  setTimeout(function() {
-    console.log(i);
-  }, 100);
+  ((j) => {
+   setTimeout(function() {
+      console.log(j);
+    }, 100);
+  })(i);
 }
 // Should print 1, 2, 3 — using an IIFE wrapper, not `let`
 
-// 5. Write a function "createMultiplierSet" that returns an array
-// of 3 functions: [double, triple, quadruple] — built dynamically
-// in a loop using factors [2, 3, 4], each correctly closing over
-// its own factor.
-const [double, triple, quadruple] = createMultiplierSet();
-console.log(double(5));    // 10
-console.log(triple(5));    // 15
-console.log(quadruple(5)); // 20
+// // 5. Write a function "createMultiplierSet" that returns an array
+// // of 3 functions: [double, triple, quadruple] — built dynamically
+// // in a loop using factors [2, 3, 4], each correctly closing over
+// // its own factor.
+// const [double, triple, quadruple] = createMultiplierSet();
+// console.log(double(5));    // 10
+// console.log(triple(5));    // 15
+// console.log(quadruple(5)); // 20
