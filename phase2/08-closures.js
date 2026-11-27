@@ -71,3 +71,24 @@ for (var i = 1; i <= 3; i++) {
 // console.log(double(5));    // 10
 // console.log(triple(5));    // 15
 // console.log(quadruple(5)); // 20
+
+const factors = [2, 3, 4];
+// function createMultiplierSet() {
+//     const funcs = [];
+//     for (let i = 0; i < factors.length; i++) {
+//         ((factor) => {
+//             funcs.push(function(num) {
+//                 return num * factor;
+//             });
+//         })(factors[i]);
+//     }
+//     return funcs;
+// }
+function createMultiplierSet(factors = [2, 3, 4]) {
+  return factors.map(factor => num => num * factor);
+} //shorter version using map and arrow functions
+
+const [double, triple, quadruple] = createMultiplierSet();
+console.log(double(5));    // 10
+console.log(triple(5));    // 15
+console.log(quadruple(5)); // 20
